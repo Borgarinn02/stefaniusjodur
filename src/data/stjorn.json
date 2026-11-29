@@ -1,7 +1,7 @@
 [
-  { "name": "Geir Borg", "role": "formaður", "photo": null },
-  { "name": "Marta Nordal", "role": "ritari", "photo": null },
-  { "name": "Páll Borg", "role": "gjaldkeri", "photo": null },
-  { "name": "Gísli Örn Garðarsson", "role": "meðstjórnandi", "photo": null },
-  { "name": "Bergljót Borg", "role": "meðstjórnandi", "photo": null }
+  { "name": "Geir Borg", "role": "formaður", "photo": "/images/stjorn/geir-borg.jpg" },
+  { "name": "Marta Nordal", "role": "ritari", "photo": "/images/stjorn/marta-nordal.jpg" },
+  { "name": "Páll Borg", "role": "gjaldkeri", "photo": "/images/stjorn/pall-borg.jpg" },
+  { "name": "Gísli Örn Garðarsson", "role": "meðstjórnandi", "photo": "/images/stjorn/gisli-orn-gardarsson.jpg" },
+  { "name": "Bergljót Borg", "role": "meðstjórnandi", "photo": "/images/stjorn/bergljot-borg.jpg" }
 ]

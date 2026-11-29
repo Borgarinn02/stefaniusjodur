@@ -6,14 +6,14 @@ import NewsCard from '../components/NewsCard.astro';
 import { getNews } from '../lib/news';
 
 const recipients = await getCollection('styrkthegar');
-// The three most recent recipients (newest year first; alphabetical within a year)
+// The four most recent recipients (newest year first; alphabetical within a year)
 const latest = [...recipients]
   .sort((a, b) => b.data.year - a.data.year || a.data.name.localeCompare(b.data.name, 'is'))
-  .slice(0, 3);
+  .slice(0, 4);
 
 const news = await getNews();
 const featured = news.find((n) => n.data.featured);
-const otherNews = news.filter((n) => n !== featured).slice(0, 3);
+const otherNews = news.filter((n) => n !== featured).slice(0, 4);
 ---
 <Base>
   <section class="hero">
@@ -44,7 +44,7 @@ const otherNews = news.filter((n) => n !== featured).slice(0, 3);
 
   <section>
     <h2 class="year-heading">Nýjustu styrkþegar</h2>
-    <div class="grid">
+    <div class="grid latest">
       {latest.map((p) => (
         <a class="card" href={u(`/styrkthegar/${p.id}`)}>
           {p.data.photo ? <img src={u(p.data.photo)} alt={p.data.name} /> : <div class="no-photo">Mynd vantar</div>}
@@ -77,6 +77,8 @@ const otherNews = news.filter((n) => n !== featured).slice(0, 3);
   .hero-photo figcaption { font-style: italic; font-size: .95rem; color: var(--ink-soft); text-align: center; max-width: 22rem; }
   @media (prefers-reduced-motion: reduce) { .hero-photo img { transition: none; } }
   .featured { margin-bottom: 1rem; }
+  .latest { grid-template-columns: repeat(2, 1fr); }
+  @media (min-width: 48rem) { .latest { grid-template-columns: repeat(4, 1fr); } }
   .news-list { display: grid; gap: 2rem; max-width: 48rem; }
   .follow { display: flex; flex-wrap: wrap; gap: .25rem .75rem; }
 </style>
