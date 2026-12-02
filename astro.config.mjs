@@ -1,10 +1,10 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 
-// Hosting: GitHub Pages serves the site under /stefaniusjodur/.
-// When moving to a custom domain (e.g. stefaniusjodur.is), set SITE to that URL and BASE to '/'.
-const SITE = 'https://borgarinn02.github.io';
-const BASE = '/stefaniusjodur';
+// Hosting: GitHub Pages with the custom domain stefaniusjodur.is (DNS at Cloudflare).
+// To serve from a sub-path again (e.g. borgarinn02.github.io/stefaniusjodur), set SITE and BASE accordingly.
+const SITE = 'https://stefaniusjodur.is';
+const BASE = '/';
 
 /** Prefix site-absolute links/images inside Markdown content ("/images/x.jpg") with BASE. */
 function rehypeBase() {

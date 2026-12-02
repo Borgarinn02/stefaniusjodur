@@ -6,7 +6,7 @@ Ný vefsíða fyrir Minningarsjóð frú Stefaníu Guðmundsdóttur, byggð með
 
 ```sh
 npm install
-npm run dev      # http://localhost:4321/stefaniusjodur/
+npm run dev      # http://localhost:4321/
 npm run build    # static site in dist/
 ```
 
@@ -56,11 +56,12 @@ See `_source/README.md` for what is missing. `npm run import-source` regenerates
 ## Hosting
 
 Every push to `main` builds the site and deploys it to GitHub Pages through `.github/workflows/deploy.yml`:
-https://borgarinn02.github.io/stefaniusjodur/
+https://stefaniusjodur.is/
 
-The site is served under the `/stefaniusjodur/` sub-path, so internal links in templates go through `u()` from `src/lib/url.ts`.
-Links inside Markdown content are prefixed automatically.
-To move to a custom domain, set `SITE` and `BASE = '/'` in `astro.config.mjs`.
+- The domain is registered at ISNIC and its nameservers point to Cloudflare (free plan), where the DNS records live:
+  four `A` records for `@` (185.199.108.153, .109, .110, .111) and a `CNAME` for `www` → `borgarinn02.github.io`, all set to "DNS only".
+- The custom domain is set under the repo's Settings → Pages, with "Enforce HTTPS" on.
+- Internal links in templates go through `u()` from `src/lib/url.ts`, and links inside Markdown are handled by a plugin, so the site can move back to a sub-path by changing `SITE` and `BASE` in `astro.config.mjs`.
 
 ## Adding a news item or event (Í brennidepli)
 
