@@ -6,6 +6,7 @@ summary: "Hátíðardagskrá í Iðnó sunnudaginn 6. desember 2026 kl. 13–15 
 image: "/images/stefania1.jpg"
 imageAlt: "Frú Stefanía Guðmundsdóttir"
 featured: true
+draft: true
 ---
 
 ## Frú Stefanía - arfleifð á leiksviði
